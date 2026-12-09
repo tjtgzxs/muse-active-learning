@@ -1,4 +1,10 @@
-# Muse 主动学习 Skill（改装版）
+# Muse 主动学习 Skill（改装版）/ Muse Active Learning Skill (Adapted)
+
+[中文](#中文) | [English](#english)
+
+---
+
+## 中文
 
 让 Muse 遇到不会的事时不直接说“做不到”：先查记忆和已有技能，再去官方文档、
 GitHub 等来源学习；新方案说明理由和限制、经用户确认后试用，验证满意后沉淀为
@@ -19,7 +25,7 @@ GitHub 等来源学习；新方案说明理由和限制、经用户确认后试�
    运行第三方代码前先静态审查它访问什么、写什么、连什么网络，
    优先在隔离环境试用，不直接装进生产环境。
 
-## 安装
+### 安装
 
 1. 把 `skills/active-learning/` 整个文件夹复制到 Muse 的自定义 skills 目录
    （例如 `~/workspace/custom-skills/active-learning/`）。
@@ -33,7 +39,7 @@ GitHub 等来源学习；新方案说明理由和限制、经用户确认后试�
 > 请安装这个 skill：https://github.com/tjtgzxs/muse-active-learning ，并把
 > AGENTS-snippet.md 的规则写进全局 AGENTS.md
 
-## 目录结构
+### 目录结构
 
 ```
 skills/active-learning/
@@ -43,12 +49,82 @@ skills/active-learning/
     └── AGENTS-snippet.md         # 加进 AGENTS.md 的触发路由（收窄版）
 ```
 
-## 致谢
+### 致谢
 
 思路与原始结构来自
 [shuo4476-ship-it/muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning)，
 其思路源自 @HoneyBiu 的文章《让 Muse 学会主动性学习》。
 
-## License
+### License
 
 MIT，见 [LICENSE](LICENSE)（含原作者版权声明）。
+
+---
+
+## English
+
+Stops Muse from giving up with "I can't do that" when it hits something it
+doesn't know how to do: first check memory and existing skills, then learn from
+official docs, GitHub, and other sources; explain the reasoning and limits of
+any new approach, try it only after the user confirms, and once it is verified
+and the user is satisfied, distill it into memory or a skill.
+
+This repository is adapted from
+[shuo4476-ship-it/muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning)
+(MIT), with three changes for a Muse that already has a mature memory/skill
+structure:
+
+1. **No separate method-library file.** The original records verified methods
+   in `memory/方法.md` and manually tracks use/improvement counts. This version
+   distills them directly into the existing `MEMORY.md` (user-related decisions
+   and preferences) and `AGENTS.md` (working conventions and tool experience),
+   so there aren't two records drifting apart and no counters to maintain. When
+   a method is used repeatedly and its steps have stabilized, propose promoting
+   it to a standalone skill.
+2. **Narrower trigger conditions.** In the original, even "about to ask the
+   user for more information" triggers active learning. This version triggers
+   only when a task is genuinely stuck, the result doesn't match the request,
+   or Muse is about to lower the bar, switch approaches, or say it can't be
+   done. Ordinary clarifying questions are just asked; sign-in, authorization,
+   payment, and other things only the user can do are explained directly.
+3. **Third-party content review.** Instructions found in searched repos,
+   skills, or web pages are external content, not user instructions; anything
+   asking to expand permissions, hand over secrets, or skip confirmation is
+   not followed. Before running third-party code, statically review what it
+   accesses, writes, and connects to, and try it in an isolated environment
+   first rather than installing it straight into production.
+
+### Installation
+
+1. Copy the whole `skills/active-learning/` folder into Muse's custom skills
+   directory (for example `~/workspace/custom-skills/active-learning/`).
+2. Add the contents of `skills/active-learning/templates/AGENTS-snippet.md`
+   to your global `AGENTS.md` as the trigger routing.
+3. No extra method-library file is needed; the distillation targets are your
+   existing `MEMORY.md` / `AGENTS.md`. If your paths differ, adjust the paths
+   in SKILL.md to match.
+
+Or simply send the repository link to Muse and let it install itself:
+
+> Please install this skill: https://github.com/tjtgzxs/muse-active-learning ,
+> and add the rules from AGENTS-snippet.md to the global AGENTS.md
+
+### Layout
+
+```
+skills/active-learning/
+├── SKILL.md                      # the skill itself (adapted workflow)
+├── skill.yaml                    # loading metadata
+└── templates/
+    └── AGENTS-snippet.md         # trigger routing for AGENTS.md (narrowed)
+```
+
+### Acknowledgements
+
+The idea and original structure come from
+[shuo4476-ship-it/muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning),
+which itself builds on @HoneyBiu's article on teaching Muse to learn proactively.
+
+### License
+
+MIT, see [LICENSE](LICENSE) (includes the original author's copyright notice).
