@@ -13,10 +13,14 @@ GitHub 等来源学习；新方案说明理由和限制、经用户确认后试�
 本仓库改装自 [shuo4476-ship-it/muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning)
 （MIT），针对已经有成熟记忆/技能结构的 Muse 做了三处调整：
 
-1. **不另建方法库文件。** 原版把验证过的方法记进 `memory/方法.md` 并手动统计
-   使用/改进次数；改装版直接沉淀进现有的 `MEMORY.md`（用户相关的决定与偏好）
-   和 `AGENTS.md`（工作约定与工具经验），避免两套记录对不上，也不用维护计数。
-   方法反复用到、步骤稳定时，再提议升级为独立 skill。
+1. **不另建方法库文件。** 原版把验证过的方法记进 `memory/方法.md`；改装版
+   直接沉淀进现有的 `MEMORY.md`（用户相关的决定与偏好）和 `AGENTS.md`
+   （工作约定与工具经验），避免两套记录对不上。方法条目带「用 X 次 · 改 Y 次」
+   计数（2026-12-10 吸收自 Rick-newbit/muse-newbit），用满 5 次且改满 2 次时
+   提议升级为独立 skill，只提一次；决策连同否决方案和原因一起记，
+   过时条目原地标记，删除记忆先列清单经用户确认。同一步骤第二次失败、
+   以及汇报完成前对账发现缺项，也触发本流程（第一次失败必须换方法，
+   不许原样重试）。
 2. **收窄触发条件。** 原版“准备请用户补充信息”也触发主动学习；改装版只在
    任务真正卡住、结果与要求不符、或准备降低标准/换方案/说做不到时触发。
    普通澄清问题直接问，登录/授权/付款等需用户本人处理的事项直接说明。
@@ -54,6 +58,9 @@ skills/active-learning/
 思路与原始结构来自
 [shuo4476-ship-it/muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning)，
 其思路源自 @HoneyBiu 的文章《让 Muse 学会主动性学习》。
+失败两次换方法、完成前对账、方法计数与决策留痕三条吸收自
+[Rick-newbit/muse-newbit](https://github.com/Rick-newbit/muse-newbit)（MIT），
+未采用其全量触发与 scenes 记忆分类。
 
 ### License
 
@@ -75,12 +82,17 @@ This repository is adapted from
 structure:
 
 1. **No separate method-library file.** The original records verified methods
-   in `memory/方法.md` and manually tracks use/improvement counts. This version
-   distills them directly into the existing `MEMORY.md` (user-related decisions
-   and preferences) and `AGENTS.md` (working conventions and tool experience),
-   so there aren't two records drifting apart and no counters to maintain. When
-   a method is used repeatedly and its steps have stabilized, propose promoting
-   it to a standalone skill.
+   in `memory/方法.md`. This version distills them directly into the existing
+   `MEMORY.md` (user-related decisions and preferences) and `AGENTS.md`
+   (working conventions and tool experience), so there aren't two records
+   drifting apart. Method entries carry a "used X · revised Y" counter
+   (absorbed 2026-12-10 from Rick-newbit/muse-newbit); at 5 uses and
+   2 revisions, propose promoting it to a standalone skill, once. Decisions
+   are recorded together with rejected options and reasons; stale entries are
+   marked in place, and memory deletions are listed for user confirmation
+   first. A second failure at the same step, or a pre-delivery check that
+   finds gaps, also triggers this workflow (the first failure must change
+   approach, never retry unchanged).
 2. **Narrower trigger conditions.** In the original, even "about to ask the
    user for more information" triggers active learning. This version triggers
    only when a task is genuinely stuck, the result doesn't match the request,
@@ -124,6 +136,10 @@ skills/active-learning/
 The idea and original structure come from
 [shuo4476-ship-it/muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning),
 which itself builds on @HoneyBiu's article on teaching Muse to learn proactively.
+The change-approach-on-second-failure, pre-delivery reconciliation, and
+method-counter/decision-trail rules are absorbed from
+[Rick-newbit/muse-newbit](https://github.com/Rick-newbit/muse-newbit) (MIT);
+its broad triggers and scenes-based memory taxonomy are not adopted.
 
 ### License
 
